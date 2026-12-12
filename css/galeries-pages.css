@@ -1,0 +1,69 @@
+/* =====================================================
+   GALERIES - styles des pages catégories et albums
+   Les couleurs reprennent l'identité du site.
+   ===================================================== */
+
+/* Zone de présentation */
+.gallery-intro { max-width: 850px; margin: 0 auto 34px; text-align: center; }
+.gallery-intro p { line-height: 1.8; }
+
+/* Grille des catégories et des albums */
+.gallery-category-grid, .album-list, .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.gallery-category-card, .album-card {
+  display: block; overflow: hidden; color: inherit; text-decoration: none;
+  background: #fff; border-radius: 14px; box-shadow: 0 5px 20px rgba(0,0,0,.08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gallery-category-card:hover, .album-card:hover { transform: translateY(-5px); box-shadow: 0 10px 26px rgba(0,0,0,.13); }
+.gallery-category-card img, .album-card img {
+  display: block; width: 100%; height: 210px; object-fit: cover;
+}
+.gallery-card-text { padding: 20px; }
+.gallery-card-text h2, .gallery-card-text h3 { margin: 0 0 9px; color: #0b5b24; }
+.gallery-card-text p { margin: 0 0 14px; line-height: 1.65; }
+.gallery-card-link { color: #0b5b24; font-weight: 700; }
+
+/* Petit chemin de navigation */
+.gallery-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 25px; color: #66736a; }
+.gallery-breadcrumb a { color: #0b5b24; text-decoration: none; }
+
+/* Bouton retour aux catégories */
+.gallery-back-link { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 25px; color: #0b5b24; font-weight: 700; text-decoration: none; }
+
+/* Photos d'un album */
+.photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.photo-item { margin: 0; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.photo-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.photo-item img { display: block; width: 100%; height: 230px; object-fit: cover; transition: transform .3s ease; }
+.photo-button:hover img { transform: scale(1.04); }
+.photo-item figcaption { padding: 12px 14px; color: #435348; font-size: .95rem; }
+
+/* Fenêtre d'agrandissement des photos */
+.photo-lightbox { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 25px; background: rgba(0,0,0,.9); }
+.photo-lightbox.is-open { display: flex; }
+.photo-lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
+.lightbox-close { position: absolute; top: 18px; right: 25px; border: 0; background: transparent; color: #fff; font-size: 2.3rem; cursor: pointer; }
+.lightbox-caption { position: absolute; bottom: 15px; left: 10px; right: 10px; color: #fff; text-align: center; }
+
+/* Note d'aide pour remplacer les photos */
+.gallery-help { margin-top: 35px; padding: 18px 20px; border-left: 4px solid #0b5b24; border-radius: 8px; background: #f1f7f1; line-height: 1.7; }
+.gallery-help code { overflow-wrap: anywhere; }
+
+/* Adaptation tablette */
+@media (max-width: 900px) {
+  .gallery-category-grid, .album-list, .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Adaptation téléphone */
+@media (max-width: 600px) {
+  .gallery-category-grid, .album-list, .photo-grid { grid-template-columns: 1fr; gap: 18px; }
+  .gallery-category-card img, .album-card img { height: 200px; }
+  .photo-item img { height: 240px; }
+  .gallery-card-text { padding: 16px; }
+  .photo-lightbox { padding: 12px; }
+}
+
