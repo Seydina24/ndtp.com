@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+ <!-- Métadonnées et liens vers les fichiers CSS/JavaScript -->
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#0b5b24" name="theme-color"/>
+  <meta content="Lecteur de Xassaïd : lisez les Xassaïd de Cheikh Ahmadou Bamba page par page." name="description"/>
+  <title>
+   Lecteur de Xassaïd | Nourou Darayni Touba Pire
+  </title>
+  <link href="css/css.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  </head>
+<body class="reader-page">
+ <header class="reader-top">
+  <a class="reader-back" href="xassaid-lire.html"><i class="fa-solid fa-arrow-left"></i> <span>Liste</span></a>
+  <label class="reader-field reader-choose">
+   <span class="sr-only">Choisir un Xassaïd</span>
+   <select id="xassaid-select" aria-label="Choisir un Xassaïd"></select>
+  </label>
+  <label class="reader-field reader-jump">
+   <span>Page</span>
+   <select id="page-jump" aria-label="Aller à la page"></select>
+   <span id="page-total"></span>
+  </label>
+  <a class="reader-pdf" id="reader-pdf" href="#" download><i class="fa-solid fa-file-pdf"></i> <span>PDF</span></a>
+ </header>
+ <main id="contenu" class="reader-main">
+  <h1 class="reader-title" id="reader-title"></h1>
+  <p class="xassaid-arabic reader-arabic" id="reader-arabic" lang="ar" dir="rtl"></p>
+  <p class="xassaid-meta reader-meta" id="reader-meta"></p>
+  <div class="xassaid-pages" id="reader-pages"></div>
+  <div class="reader-end" id="reader-end"></div>
+  <noscript><p class="empty-state">Activez JavaScript pour lire les Xassaïd ici, ou téléchargez-les en PDF depuis la <a href="xassaid-lire.html">liste</a>.</p></noscript>
+ </main>
+ <script src="js/xassaid-data.js"></script>
+ <script src="js/lecteur.js" defer></script>
+</body>
+</html>
